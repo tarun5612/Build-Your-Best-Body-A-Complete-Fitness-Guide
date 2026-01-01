@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build Your Best Body | The Growth Lab</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --scroll: 0;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: color 0.3s ease;
+            scroll-behavior: smooth;
+            min-height: 100vh;
+        }
+        
+        /* Custom Glowing "Light-Beam" Scrollbar */
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3b82f6;
+            border-radius: 20px;
+            /* Pure glow effect without dark borders or lines */
+            box-shadow: 0 0 12px rgba(59, 130, 246, 0.8), 0 0 24px rgba(37, 99, 235, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #60a5fa;
+            box-shadow: 0 0 20px rgba(96, 165, 250, 0.9), 0 0 35px rgba(59, 130, 246, 0.6);
+        }
+
+        /* High-Impact Dynamic Scrolling Background Gradient */
+        .dynamic-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            transition: background 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            background: radial-gradient(
+                circle at calc(50% + (var(--scroll) * 30%) - 15%) calc(40% + (var(--scroll) * 40%)),
+                rgba(37, 99, 235, calc(0.3 + var(--scroll) * 0.6)) 0%,
+                rgba(79, 70, 229, calc(0.15 + var(--scroll) * 0.4)) 40%,
+                rgba(0, 0, 0, 1) 100%
+            );
+        }
+
+        .light .dynamic-bg {
+            background: radial-gradient(
+                circle at calc(50% - (var(--scroll) * 20%) + 10%) calc(30% + (var(--scroll) * 50%)),
+                rgba(219, 234, 254, 1) 0%,
+                rgba(239, 246, 255, 1) 50%,
+                rgba(255, 255, 255, 1) 100%
+            );
+        }
+
+        .font-heading {
+            font-family: 'Bebas Neue', cursive;
+        }
+        
+        .glass-effect {
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        /* Modern Pop/Slide animation for scroll reveal */
+        @keyframes modernPop {
+          0% { 
+            opacity: 0; 
+            transform: scale(0.95) translateY(40px); 
+            filter: blur(10px);
+          }
+          100% { 
+            opacity: 1; 
+            transform: scale(1) translateY(0); 
+            filter: blur(0);
+          }
+        }
+        
+        .pop-on-scroll {
+          opacity: 0;
+          will-change: transform, opacity, filter;
+        }
+        
+        .pop-on-scroll.active {
+          animation: modernPop 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* 3D Floating Animation */
+        @keyframes float3D {
+          0%, 100% { 
+            transform: translateY(0) rotateX(4deg) rotateY(-4deg) rotateZ(1deg); 
+          }
+          50% { 
+            transform: translateY(-40px) rotateX(-4deg) rotateY(4deg) rotateZ(-1deg); 
+          }
+        }
+        .animate-float-3d {
+          animation: float3D 8s ease-in-out infinite;
+          transform-style: preserve-3d;
+        }
+
+        .perspective-container {
+          perspective: 2000px;
+        }
+
+        .glow-hover:hover {
+          box-shadow: 0 0 35px rgba(37, 99, 235, 0.6);
+        }
+
+        /* Red Glow Animation for Critical Text */
+        @keyframes glowRed {
+          0%, 100% { text-shadow: 0 0 4px rgba(239, 68, 68, 0.4); color: #f87171; }
+          50% { text-shadow: 0 0 16px rgba(239, 68, 68, 0.9), 0 0 24px rgba(239, 68, 68, 0.3); color: #ef4444; }
+        }
+        .text-glow-red {
+          animation: glowRed 2s ease-in-out infinite;
+          font-weight: 800;
+        }
+
+        /* Dropdown Animation */
+        @keyframes slideDown {
+          from { opacity: 0; transform: translateY(-10px) scale(0.95); }
+          to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .dropdown-animate {
+          animation: slideDown 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Custom scroll for dropdown */
+        .custom-scroll::-webkit-scrollbar {
+          width: 3px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+          background: rgba(59, 130, 246, 0.5);
+          border-radius: 10px;
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="dark">
+    <div class="dynamic-bg"></div>
+    <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
